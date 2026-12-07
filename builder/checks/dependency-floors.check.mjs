@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 // package -> [floor, reason, week]
 export const FLOORS = {
   '@koehler8/cms': ['1.5.4', 'in-range baseline: devDependency ^1.5.4 (locked at its floor)', '2026-11-23'],
+  terser: ['5.51.3', 'GHSA-6jpm-p5cq-9q44: sourcemap sourcesContent leak, vulnerable >=5.0.0 <5.51.3 (dev-only, transitive)', '2026-12-07'],
 };
 
 function parse(v) {
