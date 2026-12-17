@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **The consent box at the top of `Cookies` reads plainly and only mentions
+  the banner when the site shows one.** Its first sentence talked about a
+  consent banner on every site, including the many that have
+  `VITE_SHOW_COOKIE_BANNER` off. It now says, with the banner on, that a small
+  notice asks once and the choice can be changed here; with it off, only that
+  analytics can be accepted or declined here. The status line reads
+  "Your choice: Accepted / Declined / None yet", and each state has one short
+  sentence. Buttons, analytics events, class names and layout are unchanged,
+  and no site needs new content.
+
 ## 1.2.0
 
 ### Added

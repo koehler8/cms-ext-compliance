@@ -11,21 +11,23 @@
         <div class="legal-content">
           <section class="consent-panel">
             <h3 class="consent-panel__title">Cookie Consent Management</h3>
-                <p>We respect your privacy. When the cookie consent banner is enabled, you'll see a small prompt on the site to accept or decline analytics tracking. Regardless of the banner, you can always manage your preference here.</p>
-                <p><strong>Current Status:</strong> <span :class="['consent-status', consentStatusClass]">{{ consentStatusText }}</span></p>
-                <p v-if="isAccepted">
-                  You have accepted cookies and analytics tracking. Use the controls below to revoke that consent whenever you choose.
-                </p>
-                <p v-else-if="isDeclined">
-                  You have declined cookies and analytics tracking. You can opt back in at any time using the controls below.
+                <p v-if="bannerEnabled">
+                  A small notice on this site asks you once whether you accept analytics. You can change your choice here at any time.
                 </p>
                 <p v-else>
-                  You have not yet made a decision about cookies.
+                  You can accept or decline analytics here at any time.
+                </p>
+                <p><strong>Your choice:</strong> <span :class="['consent-status', consentStatusClass]">{{ consentStatusText }}</span></p>
+                <p v-if="isAccepted">
+                  You accepted analytics in this browser. You can turn it off below.
+                </p>
+                <p v-else-if="isDeclined">
+                  You declined analytics in this browser. You can turn it on below.
+                </p>
+                <p v-else>
+                  You haven't chosen yet.
                   <template v-if="bannerEnabled">
-                    The consent notice will continue to appear while you browse until you choose an option.
-                  </template>
-                  <template v-else>
-                    Use the controls on this page whenever you are ready to accept or decline.
+                    The notice will keep appearing until you do.
                   </template>
                 </p>
                 <div class="consent-controls">
@@ -270,7 +272,7 @@ const consentStatusText = computed(() => {
     case ConsentStatus.DECLINED:
       return 'Declined';
     default:
-      return 'Pending';
+      return 'None yet';
   }
 });
 
