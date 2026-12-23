@@ -1,5 +1,30 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **`Privacy` and `Cookies` say what the site really does with analytics.**
+  `Privacy` told every visitor they would see a banner and that Google Analytics
+  loads only if they accept. By default there is no banner and analytics runs
+  from the first visit. Both now take their wording from the site's own settings:
+  `googleId`, `VITE_SHOW_COOKIE_BANNER` and `analytics.consentMode`. A site with
+  the banner on and `"opt-in"` keeps the earlier promise word for word; every
+  other combination has its own text, and a site with no `googleId` says that
+  Google Analytics does not load.
+- **The status on `Cookies` shows whether analytics is running.** It read
+  "None yet" while analytics was already on. It now reads "Analytics: On
+  (default)", "Off (default)", "On" or "Off". The heading is "Your Cookie
+  Settings". The buttons keep their names, since some sites' own text refers
+  to them.
+
+### Changed
+
+- The date shown when a site sets no `lastUpdated` is December 2026 on both
+  pages. Text a site wrote itself is untouched: if it describes a banner or
+  consent, check it against that site's settings.
+- `npm test` runs both components against the framework in every combination.
+
 ## 1.2.1
 
 ### Changed

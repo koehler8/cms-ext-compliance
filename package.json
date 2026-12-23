@@ -30,6 +30,9 @@
     "CHANGELOG.md",
     "LICENSE"
   ],
+  "scripts": {
+    "test": "vitest run"
+  },
   "peerDependencies": {
     "@koehler8/cms": "^1.0.0-beta.1 || ^1.0.0"
   },
@@ -38,6 +41,7 @@
     "url": "git+https://github.com/koehler8/cms-ext-compliance.git"
   },
   "devDependencies": {
-    "@koehler8/cms": "^1.5.4"
+    "@koehler8/cms": "^1.5.4",
+    "vitest": "^5.1.2"
   }
 }

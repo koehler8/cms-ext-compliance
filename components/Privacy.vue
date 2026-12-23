@@ -102,11 +102,34 @@
                 record session information. The information that we collect is then used to ensure a more
                 personalized service level for our users.<br>
                 Please refer to our Cookie Policy for the exact information on how we use cookies.<br>
-                <strong>Cookie Consent:</strong> We respect your privacy and have implemented a cookie consent mechanism. 
-                When you first visit our website, you will be presented with a banner allowing you to accept or decline 
-                the use of cookies and analytics tracking (including Google Analytics). We will only load 
-                these tracking scripts if you explicitly accept. You can change your consent preferences at any time 
-                through our <a href="/cookies">Cookie Policy page</a>.<br>
+                <template v-if="!usesAnalytics">
+                  <strong>Cookies and analytics:</strong> This website does not load Google Analytics.<br>
+                </template>
+                <template v-else-if="showsBanner && !startsOn">
+                  <strong>Cookie Consent:</strong> We respect your privacy and have implemented a cookie consent mechanism.
+                  When you first visit our website, you will be presented with a banner allowing you to accept or decline
+                  the use of cookies and analytics tracking (including Google Analytics). We will only load
+                  these tracking scripts if you explicitly accept. You can change your consent preferences at any time
+                  through our <a href="/cookies/">Cookie Policy page</a>.<br>
+                </template>
+                <template v-else-if="showsBanner">
+                  <strong>Cookies and analytics:</strong> We use cookies and analytics tracking, including Google Analytics,
+                  to see how our website is used. They are on by default from your first visit. A banner lets you accept or
+                  decline analytics, and it stays on unless you decline. You can turn analytics off, or back on, at any time
+                  on our <a href="/cookies/">Cookie Policy page</a>. Your choice applies to the browser you make it in.<br>
+                </template>
+                <template v-else-if="startsOn">
+                  <strong>Cookies and analytics:</strong> We use cookies and analytics tracking, including Google Analytics,
+                  to see how our website is used. They are on by default from your first visit, without a consent prompt.
+                  You can turn analytics off, or back on, at any time on our <a href="/cookies/">Cookie Policy page</a>.
+                  Your choice applies to the browser you make it in.<br>
+                </template>
+                <template v-else>
+                  <strong>Cookies and analytics:</strong> We use analytics tracking, including Google Analytics, to see how
+                  our website is used, but only if you turn it on. It is off by default, and we do not show a consent prompt.
+                  You can turn analytics on, or back off, at any time on our <a href="/cookies/">Cookie Policy page</a>.
+                  Your choice applies to the browser you make it in.<br>
+                </template>
                 Information collected from cookies is used by us to evaluate the effectiveness of our site,
                 analyze trends, and manage the platform. The information collected from cookies allows us
                 to determine such things as which parts of our site are most visited and difficulties our
@@ -256,6 +279,7 @@
 
 <script setup>
   import { computed, inject, onMounted, ref } from 'vue';
+  import { useAnalyticsPolicy } from './analyticsPolicy.js';
 
   const props = defineProps({
     content: {
@@ -269,6 +293,7 @@
   });
 
   const injectedSiteData = inject('siteData', ref({}));
+  const { usesAnalytics, showsBanner, startsOn } = useAnalyticsPolicy();
 
   const siteName = computed(() => injectedSiteData.value?.site?.title || '');
   const siteUrl = computed(() => injectedSiteData.value?.site?.url || '');
@@ -287,7 +312,7 @@
     return 'Privacy Policy';
   });
 
-  const lastUpdated = computed(() => customContent.value?.lastUpdated || 'August 2025');
+  const lastUpdated = computed(() => customContent.value?.lastUpdated || 'December 2026');
   const customIntro = computed(() =>
     typeof customContent.value?.intro === 'string' ? customContent.value.intro : '',
   );

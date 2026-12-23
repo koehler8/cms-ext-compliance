@@ -10,23 +10,40 @@
 
         <div class="legal-content">
           <section class="consent-panel">
-            <h3 class="consent-panel__title">Cookie Consent Management</h3>
-                <p v-if="bannerEnabled">
-                  A small notice on this site asks you once whether you accept analytics. You can change your choice here at any time.
+            <h3 class="consent-panel__title">Your Cookie Settings</h3>
+                <p v-if="!usesAnalytics">
+                  This website does not load Google Analytics. A choice you make here is remembered in this browser.
                 </p>
                 <p v-else>
-                  You can accept or decline analytics here at any time.
+                  We use Google Analytics, which sets cookies, to see how our website is used.
+                  <template v-if="showsBanner && startsOn">
+                    It is on by default. A small notice on this site asks you once whether you accept it, and you can change your choice here at any time.
+                  </template>
+                  <template v-else-if="showsBanner">
+                    It stays off unless you accept it. A small notice on this site asks you once, and you can change your choice here at any time.
+                  </template>
+                  <template v-else-if="startsOn">
+                    It is on by default, without a consent prompt. You can turn it off here at any time.
+                  </template>
+                  <template v-else>
+                    It stays off unless you turn it on here. You can turn it back off at any time.
+                  </template>
+                  Your choice applies to this browser.
                 </p>
-                <p><strong>Your choice:</strong> <span :class="['consent-status', consentStatusClass]">{{ consentStatusText }}</span></p>
+                <p><strong>{{ usesAnalytics ? 'Analytics:' : 'Your choice:' }}</strong> <span :class="['consent-status', consentStatusClass]">{{ consentStatusText }}</span></p>
                 <p v-if="isAccepted">
-                  You accepted analytics in this browser. You can turn it off below.
+                  You accepted analytics in this browser. You can decline it below.
                 </p>
                 <p v-else-if="isDeclined">
-                  You declined analytics in this browser. You can turn it on below.
+                  You declined analytics in this browser. You can accept it below.
+                  <template v-if="usesAnalytics">
+                    Google Analytics won't load again unless you do. Analytics cookies already in this browser stay until they
+                    expire or you delete them in your browser settings.
+                  </template>
                 </p>
                 <p v-else>
                   You haven't chosen yet.
-                  <template v-if="bannerEnabled">
+                  <template v-if="showsBanner">
                     The notice will keep appearing until you do.
                   </template>
                 </p>
@@ -158,10 +175,10 @@ import {
   acceptConsent,
   declineConsent,
   ConsentStatus,
-  isCookieBannerEnabled,
   scheduleAnalyticsLoad
 } from '@koehler8/cms/utils/cookieConsent';
 import { trackEvent } from '@koehler8/cms/utils/analytics';
+import { useAnalyticsPolicy } from './analyticsPolicy.js';
 
 const props = defineProps({
   content: {
@@ -183,7 +200,7 @@ const customContent = computed(() =>
   props.content && typeof props.content === 'object' ? props.content : null,
 );
 const consentStatus = ref(ConsentStatus.PENDING);
-const bannerEnabled = isCookieBannerEnabled();
+const { usesAnalytics, showsBanner, startsOn } = useAnalyticsPolicy();
 const TOKEN_TICKER = '';
 const googleId = computed(() => injectedSiteData.value?.site?.googleId || '');
 
@@ -197,7 +214,7 @@ const headerTitle = computed(() => {
   return 'Cookies Policy';
 });
 
-const lastUpdated = computed(() => customContent.value?.lastUpdated || 'August 2025');
+const lastUpdated = computed(() => customContent.value?.lastUpdated || 'December 2026');
 const customIntro = computed(() =>
   typeof customContent.value?.intro === 'string' ? customContent.value.intro : '',
 );
@@ -265,14 +282,17 @@ onMounted(() => {
   document.getElementById(target)?.scrollIntoView();
 });
 
+// What analytics is doing now, not only what the visitor answered: before they
+// choose, it may already be running. A site without analytics shows the answer.
 const consentStatusText = computed(() => {
   switch (consentStatus.value) {
     case ConsentStatus.ACCEPTED:
-      return 'Accepted';
+      return usesAnalytics.value ? 'On' : 'Accepted';
     case ConsentStatus.DECLINED:
-      return 'Declined';
+      return usesAnalytics.value ? 'Off' : 'Declined';
     default:
-      return 'None yet';
+      if (!usesAnalytics.value) return 'None yet';
+      return startsOn.value ? 'On (default)' : 'Off (default)';
   }
 });
 

@@ -86,6 +86,23 @@ alt text, and the JSON-LD organization), set the entity name here:
 Both resolve page-first then shared, so a single page can carry a different
 notice from the rest of the site.
 
+## What the policies say about analytics
+
+`Privacy` and `Cookies` describe what the site does, read from the same settings
+Vertex CMS acts on (`components/analyticsPolicy.js`). Nothing to configure here.
+
+| `googleId` | `VITE_SHOW_COOKIE_BANNER` | `analytics.consentMode` | The policies say |
+|---|---|---|---|
+| set | off | `"opt-out"` (default) | On by default, no prompt; turn it off on `/cookies/` |
+| set | off | `"opt-in"` | Off until turned on at `/cookies/`; no prompt |
+| set | on | `"opt-out"` (default) | On by default; a banner asks, and it stays on unless declined |
+| set | on | `"opt-in"` | A banner asks, and nothing loads unless accepted |
+| not set | either | either | Google Analytics does not load |
+
+This covers the built-in `Privacy` text and the settings box at the top of
+`Cookies`. When a site supplies its own `privacy` or `cookies` text, that text is
+shown as written, so keep what it says about analytics in step with these settings.
+
 ## Localization
 - Follow the normal locale override pattern described in `docs/configuration.md`. For example, `sites/<token>/config/<token>-es.json` can override just the `privacy` block for `/es/privacy` while inheriting the base English copy for any undefined fields.
 - Because legal copy often changes per market, keep locale files scoped to the page-level `content` to avoid accidental overwrites across sites.
