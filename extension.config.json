@@ -4,8 +4,7 @@
   "version": "1.0.0",
   "provider": {
     "name": "Compliance Extension Suite",
-    "url": "https://github.com/koehler8",
-    "contact": "tucsonconsulting@gmail.com"
+    "url": "https://github.com/koehler8"
   },
   "entry": "./components/index.js",
   "license": "MIT",

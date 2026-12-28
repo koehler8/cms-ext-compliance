@@ -25,6 +25,14 @@
   consent, check it against that site's settings.
 - `npm test` runs both components against the framework in every combination.
 
+## 1.2.2
+
+### Changed
+
+- The extension's manifest names no contact address any more, only the GitHub
+  page. The address ended up in the built scripts of every site that uses the
+  extension. Nothing a visitor sees changes.
+
 ## 1.2.1
 
 ### Changed
