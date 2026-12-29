@@ -4,6 +4,13 @@
 
 ### Fixed
 
+- **The default `Terms` and `Privacy` are true of an ordinary website.** A site
+  that wrote no text of its own showed the terms of a crypto wallet: tokens, NFTs,
+  staking, private keys, arbitration in the Cayman Islands, and a privacy policy
+  that listed an Ethereum wallet address and KYC documents. The new default covers
+  a plain content website, names no operator and no law the site has not given, and
+  sends no dispute to arbitration. **Every site without its own text shows new
+  legal wording after this update**; read it before you deploy.
 - **`Privacy` and `Cookies` say what the site really does with analytics.**
   `Privacy` told every visitor they would see a banner and that Google Analytics
   loads only if they accept. By default there is no banner and analytics runs
@@ -18,9 +25,18 @@
   Settings". The buttons keep their names, since some sites' own text refers
   to them.
 
+### Added
+
+- `content.legal.operator`, `content.legal.governingLaw` and
+  `content.legal.courts` fill in the default text.
+- `content.terms.additions` and `content.privacy.additions` add sections to the
+  default text without replacing it.
+
 ### Changed
 
-- The date shown when a site sets no `lastUpdated` is December 2026 on both
+- The default headings of `Terms` and `Privacy` use `content.legal.company` when
+  it is set, so a tagline in `site.title` stays out of them.
+- The date shown when a site sets no `lastUpdated` is December 2026 on all three
   pages. Text a site wrote itself is untouched: if it describes a banner or
   consent, check it against that site's settings.
 - `npm test` runs both components against the framework in every combination.

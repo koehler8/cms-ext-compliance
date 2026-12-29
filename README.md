@@ -86,6 +86,42 @@ alt text, and the JSON-LD organization), set the entity name here:
 Both resolve page-first then shared, so a single page can carry a different
 notice from the rest of the site.
 
+## Default Terms and Privacy
+
+A site that writes no `terms` or `privacy` text shows a short default
+(`components/defaultPolicies.js`). It is written for a plain content website: no
+accounts, sales, or anything else a site would have to do for it to be true. It is
+a starting point, not legal advice.
+
+What only the site knows goes under `content.legal`, page first and then shared:
+
+```json
+{
+  "content.legal.operator": "Acme Industries, LLC",
+  "content.legal.governingLaw": "the State of California",
+  "content.legal.courts": "Orange County, California"
+}
+```
+
+| Key | Effect |
+|---|---|
+| `content.legal.operator` | Who runs the site. Left out, the text says "the operator of the website" and names nobody. |
+| `content.legal.governingLaw` | The law that governs the Terms. Left out, no law is named. |
+| `content.legal.courts` | Where disputes are decided. Used only with `governingLaw`. |
+
+The contact address is `site.supportEmail`.
+
+To add to the default without replacing it, use `additions`, in the same shape as
+`sections`. They are numbered along with the rest:
+
+```json
+{ "content.terms.additions[0].title": "Our kiosks", "content.terms.additions[0].paragraphs[0]": "..." }
+```
+
+A site with accounts, payments, sign-ups it runs itself, or digital assets needs
+its own text: `intro`, `body` or `sections` replaces the default whole, and
+`additions` are then ignored.
+
 ## What the policies say about analytics
 
 `Privacy` and `Cookies` describe what the site does, read from the same settings
