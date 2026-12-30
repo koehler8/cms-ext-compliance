@@ -20,7 +20,7 @@ async function open(component, { site = {}, legal = null, page = null, content =
   app.mount(root);
   mounted.push(app);
   await nextTick();
-  return { root, text: root.textContent.replace(/\s+/g, ' ').trim(), titles: [...root.querySelectorAll('h3')].map((h) => h.textContent) };
+  return { root, text: root.textContent.replace(/\s+/g, ' ').trim(), titles: [...root.querySelectorAll('h2')].map((h) => h.textContent) };
 }
 
 afterEach(() => {

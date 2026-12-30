@@ -3,14 +3,14 @@
     <div class="container legal-page__container">
       <article class="legal-card">
         <header class="legal-card__header">
-          <h2 class="legal-card__title">{{ headerTitle }}</h2>
+          <h1 class="legal-card__title">{{ headerTitle }}</h1>
           <span class="legal-divider" aria-hidden="true"></span>
           <p class="legal-card__meta">Last revised: {{ lastUpdated }}</p>
         </header>
 
         <div class="legal-content">
           <section class="consent-panel">
-            <h3 class="consent-panel__title">Your Cookie Settings</h3>
+            <h2 class="consent-panel__title">Your Cookie Settings</h2>
                 <p v-if="!usesAnalytics">
                   This website does not load Google Analytics. A choice you make here is remembered in this browser.
                 </p>
@@ -79,7 +79,7 @@
               :id="section.anchor || undefined"
               class="legal-section"
             >
-              <h3 v-if="section.title">{{ section.title }}</h3>
+              <h2 v-if="section.title">{{ section.title }}</h2>
               <p v-if="section.summary">{{ section.summary }}</p>
               <div
                 v-if="section.body"
@@ -449,6 +449,11 @@ onUnmounted(() => {
    adds breathing room, and a site with a taller header sets the variable. */
 .legal-section {
   scroll-margin-top: var(--legal-section-scroll-margin, 1.5rem);
+}
+
+/* Section titles are h2 for the document outline, at the size of an h3. */
+.legal-content .legal-section > h2 {
+  font-size: 1.17em;
 }
 
 .legal-content p {

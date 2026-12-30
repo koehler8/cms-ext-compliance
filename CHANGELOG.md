@@ -1,5 +1,26 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **`Terms`, `Privacy` and `Cookies` have a main heading.** Their title was an
+  `<h2>`, so every site's legal pages had no `<h1>`. The title is now the `<h1>`,
+  and section titles and "Your Cookie Settings" are `<h2>`. They look the same as
+  before: section titles keep their size.
+- The cookie banner's title is an `<h2>` rather than an `<h3>`. The banner stands
+  on its own at the end of every page, so it no longer reads as part of whatever
+  section comes last.
+
+### Upgrading
+
+- A site that styles these headings by element (`.legal-card h3`) needs those
+  selectors raised one level too.
+- HTML a site wrote itself is untouched. If it has headings of its own, raise
+  them one level: `<h2>` at the top of `body`, `<h3>` inside a section.
+- A site that worked around the missing `<h1>` must drop its workaround in the
+  same change as this update.
+
 ## 1.3.0
 
 ### Fixed
