@@ -87,6 +87,10 @@ alt text, and the JSON-LD organization), set the entity name here:
 Both resolve page-first then shared, so a single page can carry a different
 notice from the rest of the site.
 
+The three links stay in the language of the page they are on (`/de/terms` on a
+German page). They end in a slash when the site sets `site.trailingSlash`, so on
+those sites a click does not go through a redirect.
+
 ## Default Terms and Privacy
 
 A site that writes no `terms` or `privacy` text shows a short default
