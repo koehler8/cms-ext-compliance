@@ -55,6 +55,7 @@ First-party bundle that keeps the legal surfaces (cookies, terms of service, and
   { "id": "refunds", "title": "Refunds and cancellations", "paragraphs": ["..."] }
   ```
   renders `<section id="refunds">`, so `/terms/#refunds` opens there. No `id` in content means no `id` on the page; one is never derived from the title. Keep ids unique within a page and treat them as permanent, since other pages link to them. `--legal-section-scroll-margin` (default `1.5rem`) sets the space left above a section opened this way.
+- `Terms`, `Privacy` and `Cookies` title their page with its `<h1>`, and their section titles are `<h2>`, so don't put another `<h1>` on the page. HTML you write is shown as written: start its headings at `<h2>` in the top-level `body`, and at `<h3>` in a section's `body` or `html`.
 - Route metadata (`pages.privacy.meta.title`, etc.) still lives beside the page definition just like any core component page.
 
 ## Legal bar

@@ -7,7 +7,7 @@
     aria-label="Cookie consent notice"
   >
     <div class="cookie-consent-content">
-      <h3 class="cookie-consent-title">Cookies &amp; Analytics</h3>
+      <h2 class="cookie-consent-title">Cookies &amp; Analytics</h2>
       <p class="cookie-consent-message">
         We use cookies to measure traffic and improve your experience. Accept to enable analytics; decline to continue with essential cookies only.
       </p>

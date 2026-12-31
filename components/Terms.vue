@@ -3,7 +3,7 @@
     <div class="container legal-page__container">
       <article class="legal-card" :class="{ 'legal-card--default': !hasCustomContent }">
         <header class="legal-card__header">
-          <h2 class="legal-card__title">{{ headerTitle }}</h2>
+          <h1 class="legal-card__title">{{ headerTitle }}</h1>
           <span class="legal-divider" aria-hidden="true"></span>
           <p class="legal-card__meta">Last modified: {{ lastUpdated }}</p>
         </header>
@@ -20,7 +20,7 @@
             :id="section.anchor || undefined"
             class="legal-section"
           >
-            <h3 v-if="section.title">{{ section.title }}</h3>
+            <h2 v-if="section.title">{{ section.title }}</h2>
             <p v-if="section.summary">{{ section.summary }}</p>
             <div
               v-if="section.body"
@@ -239,6 +239,11 @@
   scroll-margin-top: var(--legal-section-scroll-margin, 1.5rem);
 }
 
+/* Section titles are h2 for the document outline, at the size of an h3. */
+.legal-content .legal-section > h2 {
+  font-size: 1.17em;
+}
+
 .legal-content p {
   margin: 0;
 }
@@ -250,7 +255,7 @@
 /* Themes colour headings and links for the page, and on some that colour
    disappears against the card. The default text keeps to the card's own colour;
    text a site wrote keeps whatever its theme gives it. */
-.legal-card--default h3 {
+.legal-card--default h2 {
   color: var(--legal-card-color);
 }
 
