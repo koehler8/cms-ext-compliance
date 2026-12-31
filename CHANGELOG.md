@@ -16,6 +16,13 @@
   4.39:1, under the 4.5:1 that WCAG AA asks for. It now takes the card's text
   colour in full, so it passes on any theme whose legal text does. To give it a
   colour of its own, set `--legal-card-meta-color`, as before.
+- **The links in `Legal` stay in the visitor's language.** They always pointed to
+  `/terms`, `/privacy` and `/cookies`, so a visitor on a German page landed on the
+  main language's version. On `/de/…` they now point to `/de/terms` and so on.
+- **They no longer redirect on sites that set `site.trailingSlash`.** The links end
+  in a slash there, like the site's canonical addresses.
+- The links lost `rel="nofollow"`. It told search engines to disregard links to the
+  site's own pages, and nothing needed it.
 
 ### Upgrading
 

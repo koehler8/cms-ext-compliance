@@ -6,7 +6,7 @@
       </div>
       <ul class="ui-legal__links">
         <li v-for="link in legalLinks" :key="link.href">
-          <a class="ui-legal__link" :href="link.href" rel="nofollow">
+          <a class="ui-legal__link" :href="link.href">
             {{ link.label }}
           </a>
         </li>
@@ -17,6 +17,7 @@
 
 <script setup>
 import { computed, inject, ref } from 'vue';
+import { useRoute } from 'vue-router';
 
 const injectedSiteData = inject('siteData', ref({}));
 const pageContent = inject('pageContent', ref({}));
@@ -52,11 +53,21 @@ const copyrightText = computed(() => {
   return `© ${currentYear}${brand} - All rights reserved.`;
 });
 
-const legalLinks = [
-  { href: '/terms', label: 'Terms' },
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/cookies', label: 'Cookies' },
-];
+// The links stay in the language of the page's address and follow
+// `site.trailingSlash`, so on those sites a click does not redirect. Only
+// languages other than the site's main one have a `locale` in the route, which is
+// how the framework builds addresses: `/terms` and `/de/terms`.
+const route = useRoute();
+const legalLinks = computed(() => {
+  const locale = trimmed(route?.params?.locale).toLowerCase();
+  const prefix = locale ? `/${locale}` : '';
+  const slash = injectedSiteData.value?.site?.trailingSlash === true ? '/' : '';
+  return [
+    { href: `${prefix}/terms${slash}`, label: 'Terms' },
+    { href: `${prefix}/privacy${slash}`, label: 'Privacy' },
+    { href: `${prefix}/cookies${slash}`, label: 'Cookies' },
+  ];
+});
 </script>
 
 <style scoped>
