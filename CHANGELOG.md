@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.0
 
 ### Fixed
 
@@ -11,6 +11,11 @@
 - The cookie banner's title is an `<h2>` rather than an `<h3>`. The banner stands
   on its own at the end of every page, so it no longer reads as part of whatever
   section comes last.
+- **The "Last modified" and "Last revised" line is as easy to read as the text
+  below it.** It was the card's text colour at 55%, which on a white card came to
+  4.39:1, under the 4.5:1 that WCAG AA asks for. It now takes the card's text
+  colour in full, so it passes on any theme whose legal text does. To give it a
+  colour of its own, set `--legal-card-meta-color`, as before.
 
 ### Upgrading
 

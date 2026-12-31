@@ -177,8 +177,6 @@
     --legal-card-text,
     var(--brand-card-text, var(--ui-text-primary, #1f2a44))
   );
-  --legal-card-color-muted: color-mix(in srgb, var(--legal-card-color) 70%, transparent);
-  --legal-card-color-subtle: color-mix(in srgb, var(--legal-card-color) 55%, transparent);
   background: var(--legal-card-bg, var(--brand-surface-card-bg, #ffffff));
   color: var(--legal-card-color);
   border-radius: var(--brand-card-radius, 28px);
@@ -206,10 +204,7 @@
   font-size: 0.78rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(
-    --legal-card-meta-color,
-    var(--legal-card-color-subtle, color-mix(in srgb, var(--ui-text-muted, rgba(31, 42, 68, 0.7)) 90%, transparent))
-  );
+  color: var(--legal-card-meta-color, var(--legal-card-color));
 }
 
 .legal-divider {
